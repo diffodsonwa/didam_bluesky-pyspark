@@ -78,7 +78,7 @@ python3 scripts/collect.py first_150k_accounts.csv.gz --out data --report
 
 All notebooks in `notebooks/` contain **pre-executed cell outputs and visualizations** for immediate inspection. To reproduce the pipeline from scratch:
 
-1. **Data Availability:** notebook path configuration (`SAMPLE_DIR`) to your existing Bluesky Parquet directory.
+1. **Data Availability:** notebook path configuration (`SAMPLE_DIR`).
 2. **Run Notebooks Sequentially (`01` $\rightarrow$ `06`):**
    * **Start:** Run **`notebooks/01_data_Understanding.ipynb`** first to validate Parquet schemas and Explore.
    * **Next:** Run **`notebooks/02_Data_Quality_Assessment_Cleaning.ipynb`** to audit nulls, duplicates, outliers and timestamp anomalies (`tid_time` vs. `created_at`).
