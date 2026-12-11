@@ -72,3 +72,21 @@ python3 scripts/collect.py first_150k_accounts.csv.gz --out data --limit 11531
 # 3. Inspect progress and account statuses in state.sqlite
 python3 scripts/collect.py first_150k_accounts.csv.gz --out data --report
 ```
+---
+
+## 4. Execution Workflow 
+
+All notebooks in `notebooks/` contain **pre-executed cell outputs and visualizations** for immediate inspection. To reproduce the pipeline from scratch:
+
+1. **Data Availability:** notebook path configuration (`SAMPLE_DIR`) to your existing Bluesky Parquet directory.
+2. **Run Notebooks Sequentially (`01` $\rightarrow$ `06`):**
+   * **Start:** Run **`notebooks/01_data_Understanding.ipynb`** first to validate Parquet schemas and Explore.
+   * **Next:** Run **`notebooks/02_Data_Quality_Assessment_Cleaning.ipynb`** to audit nulls, duplicates, outliers and timestamp anomalies (`tid_time` vs. `created_at`).
+   * **Next:** Run **`notebooks/03_Data_Preprocessing_Feature_Engineering.ipynb`** to materialize the user-level behavioral feature table and temporal activity tables used by all downstream phases.
+   * **Finally:** Run **`notebooks/04_Analytics_Tasks.ipynb`**, **`notebooks/05_UnSupervised_Learning.ipynb`**, and **`notebooks/06_Supervised_Learning.ipynb`** in order.
+
+---
+
+## 5. Author
+* **Armand Diffodsonwa** — University of Pisa (DIDAM Project)
+* 
