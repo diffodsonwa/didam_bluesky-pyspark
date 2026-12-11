@@ -1,0 +1,20 @@
+# Large dataset & local Spark outputs (do not commit 12M rows)
+data/*
+!data/.gitkeep
+outputs/
+*.parquet
+*.sqlite
+*.db
+*.csv.gz
+
+# Python & Jupyter checkpoints
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
