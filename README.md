@@ -22,3 +22,9 @@ didam_bluesky-pyspark/
     ├── 04_Analytics_Tasks.ipynb                     # Analytical questions A1–A3 (concentration, temporal, graph)
     ├── 05_UnSupervised_Learning.ipynb               # Distributed K-Means & Bisecting K-Means (M1)
     └── 06_Supervised_Learning.ipynb                 # Influential user prediction: Dataset A vs. B (M2)
+
+## Environment Setup
+
+git clone https://github.com/diffodsonwa/didam_bluesky-pyspak.git
+cd didam_bluesky-pyspark
+pip install -r requirements.txt
