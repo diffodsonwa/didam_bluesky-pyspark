@@ -74,5 +74,5 @@ All notebooks in `notebooks/` contain **pre-executed cell outputs and visualizat
 ---
 
 ## 5. Author
-* **Armand Diffodsonwa** — University of Pisa (DIDAM Project)
-* 
+**Armand Diffodsonwa** : University of Pisa (DIDAM Project)
+
