@@ -64,8 +64,8 @@ python3 scripts/collect.py first_150k_accounts.csv.gz --out data --report
 
 All notebooks in `notebooks/` contain **pre-executed cell outputs and visualizations** for immediate inspection. To reproduce the pipeline from scratch:
 
-1. **Data Availability:**Place the collected or downloaded bluesky_data/ directory in the repository root (didam_bluesky-pyspark/bluesky_data/), or set export BLUESKY_DATA_ROOT=/path/to/bluesky_data. 
-2. **Run Notebooks Sequentially (`01` $\rightarrow$ `06`):**
+1. **Data Availability:** Download [`bluesky_data.zip`](https://github.com/diffodsonwa/didam_bluesky-pyspark/releases/download/v1.0-dataset/bluesky_data.zip) from the repository Releases and extract it into the repository root (`didam_bluesky-pyspark/bluesky_data/`), or set `export BLUESKY_DATA_ROOT=/path/to/bluesky_data`.
+3. **Run Notebooks Sequentially (`01` $\rightarrow$ `06`):**
    * **Start:** Run **`notebooks/01_data_Understanding.ipynb`** first to validate Parquet schemas and Explore.
    * **Next:** Run **`notebooks/02_Data_Quality_Assessment_Cleaning.ipynb`** to audit nulls, duplicates, outliers and timestamp anomalies (`tid_time` vs. `created_at`).
    * **Next:** Run **`notebooks/03_Data_Preprocessing_Feature_Engineering.ipynb`** to materialize the user-level behavioral feature table and temporal activity tables used by all downstream phases.
