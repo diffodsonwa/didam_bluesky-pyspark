@@ -8,6 +8,7 @@ An end-to-end distributed data engineering, exploratory analysis and machine lea
 
 ```text
 didam_bluesky-pyspark/
+├── bluesky_data/                                      # Local Parquet dataset (place downloaded/collected folder here)
 ├── README.md                                          # Setup, data collection and execution guide
 ├── requirements.txt                                   # Python & PySpark dependencies
 ├── .gitignore                                         # Excludes raw Parquet datasets & checkpoints
@@ -22,9 +23,8 @@ didam_bluesky-pyspark/
     ├── 04_Analytics_Tasks.ipynb                     # Analytical questions A1–A3 (concentration, temporal, graph)
     ├── 05_UnSupervised_Learning.ipynb                 # Distributed K-Means & Bisecting K-Means (M1)
     └── 06_Supervised_Learning.ipynb                   # Influential user prediction: Dataset A vs. B (M2)
-```
 
----
+
 
 ## 2. Environment Setup
 
@@ -45,20 +45,6 @@ The seed file `first_150k_accounts.csv.gz` indexes the first 150,000 Bluesky acc
 
 For each collected account, `collect.py` retrieves its public AT Protocol repository (`com.atproto.sync.getRepo`) into memory, decodes IPLD CAR blocks, and writes records created up to **`2024-01-01` (UTC)** into 10 partitioned Parquet tables (`part-000001.parquet`, flushed every 500,000 rows)[cite: 4]:
 
-| Table | Records | Columns | Description |
-| :--- | ---: | :---: | :--- |
-| `accounts` | 11,531 | 7 | Collected account metadata (`did`, `pds`, `rev`, `n_records`, `n_saved`, `car_bytes`, `missing_blocks`) |
-| `post` | 2,406,065 | 14 | Published posts & replies (`text`, `langs`, `reply_*`, `embed_*`, `n_images`, `mentions`, `links`, `hashtags`) |
-| `like` | 7,412,057 | 6 | Outbound post likes (`did`, `rkey`, `tid_time`, `created_at`, `subject_uri`, `subject_cid`) |
-| `repost` | 562,684 | 6 | Outbound post reshares (`did`, `rkey`, `tid_time`, `created_at`, `subject_uri`, `subject_cid`) |
-| `follow` | 1,249,807 | 5 | Directed follow edges (`did` $\rightarrow$ `subject_did`, `tid_time`, `created_at`) |
-| `block` | 67,053 | 5 | Directed block edges (`did` $\rightarrow$ `subject_did`, `tid_time`, `created_at`) |
-| `profile` | 11,038 | 6 | User profile records (`did`, `display_name`, `description`) |
-| `list` | 375 | 7 | User curation and moderation lists (`did`, `name`, `purpose`, `description`) |
-| `listitem` | 13,592 | 6 | List membership records (`did`, `list_uri`, `subject_did`) |
-| `other` | 286,251 | 6 | Miscellaneous AT Protocol records (`collection`, raw `json` payload) |
-| **Total** | **12,020,453** | — | **10 partitioned Parquet tables (11,531-account cohort)** |
-
 ### Running the Data Collector
 Place `first_150k_accounts.csv.gz` in the project root and run:
 
@@ -78,7 +64,7 @@ python3 scripts/collect.py first_150k_accounts.csv.gz --out data --report
 
 All notebooks in `notebooks/` contain **pre-executed cell outputs and visualizations** for immediate inspection. To reproduce the pipeline from scratch:
 
-1. **Data Availability:** notebook path configuration (`SAMPLE_DIR`).
+1. **Data Availability:**Place the collected or downloaded bluesky_data/ directory in the repository root (didam_bluesky-pyspark/bluesky_data/), or set export BLUESKY_DATA_ROOT=/path/to/bluesky_data. 
 2. **Run Notebooks Sequentially (`01` $\rightarrow$ `06`):**
    * **Start:** Run **`notebooks/01_data_Understanding.ipynb`** first to validate Parquet schemas and Explore.
    * **Next:** Run **`notebooks/02_Data_Quality_Assessment_Cleaning.ipynb`** to audit nulls, duplicates, outliers and timestamp anomalies (`tid_time` vs. `created_at`).
